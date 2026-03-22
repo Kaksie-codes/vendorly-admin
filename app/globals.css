@@ -1,0 +1,570 @@
+/* =============================================================================
+   File: globals.css
+   Path: app/globals.css
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   VENDORLY — Design System
+   Tailwind v4: all tokens defined in @theme, base styles in @layer base
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   @theme — Tailwind v4 Design Tokens
+   These become utility classes automatically:
+   e.g. --color-accent-gold → bg-accent-gold, text-accent-gold, border-accent-gold
+───────────────────────────────────────────────────────────────────────────── */
+@theme {
+
+  /* ── Fonts ── */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ── Colors — Background ── */
+  --color-bg-primary: #ffffff;
+  --color-bg-card:    #ffffff;
+  --color-bg-muted:   #fafaf9;
+  --color-bg-subtle:  #f5f5f4;
+
+  /* ── Colors — Text ── */
+  --color-text-primary:   #111111;
+  --color-text-secondary: #6b6b6b;
+  --color-text-muted:     #9ca3af;
+  --color-text-inverse:   #ffffff;
+
+  /* ── Colors — Border ── */
+  --color-border-subtle: #e5e5e5;
+  --color-border-medium: #d1d5db;
+
+  /* ── Colors — Accent Gold ── */
+  --color-accent-gold:       #c8a951;
+  --color-accent-gold-light: #e8d5a3;
+  --color-accent-gold-dark:  #a8892f;
+  --color-accent-gold-muted: #f7f1e3;
+
+  /* ── Colors — Status ── */
+  --color-success:        #16a34a;
+  --color-success-bg:     #f0fdf4;
+  --color-success-border: #bbf7d0;
+
+  --color-warning:        #d97706;
+  --color-warning-bg:     #fffbeb;
+  --color-warning-border: #fde68a;
+
+  --color-error:          #dc2626;
+  --color-error-bg:       #fef2f2;
+  --color-error-border:   #fecaca;
+
+  --color-info:           #2563eb;
+  --color-info-bg:        #eff6ff;
+  --color-info-border:    #bfdbfe;
+
+  /* ── Colors — Status extras (shared across admin + vendor) ── */
+  --color-purple:         #7c3aed;
+  --color-purple-bg:      #ede9fe;
+  --color-success-light:  #dcfce7;
+  --color-warning-light:  #fef3c7;
+  --color-error-light:    #fee2e2;
+  --color-error-mid:      #dc2626;
+
+  /* ── Colors — Admin portal ── */
+  --color-admin-sidebar:  #0f0f0f;
+  --color-admin-accent:   #ef4444;
+  --color-admin-bg:       #f5f5f4;
+
+  /* ── Opacity scale — extra steps for sidebar overlays ── */
+  --opacity-6:  0.06;
+  --opacity-8:  0.08;
+  --opacity-12: 0.12;
+  --opacity-15: 0.15;
+
+  /* ── Spacing extras ── */
+  --spacing-4-5: 1.125rem;
+  --spacing-13:  3.25rem;
+  --spacing-15:  3.75rem;
+  --spacing-18:  4.5rem;
+  --spacing-22:  5.5rem;
+  --spacing-26:  6.5rem;
+  --spacing-30:  7.5rem;
+  --spacing-34:  8.5rem;
+  --spacing-68:  17rem;
+  --spacing-76:  19rem;
+  --spacing-84:  21rem;
+  --spacing-88:  22rem;
+  --spacing-100: 25rem;
+  --spacing-112: 28rem;
+  --spacing-128: 32rem;
+
+  /* ── Border radius ── */
+  --radius-xs:   0.125rem;
+  --radius-sm:   0.25rem;
+  --radius:      0.375rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   0.75rem;
+  --radius-xl:   1rem;
+  --radius-2xl:  1.25rem;
+  --radius-3xl:  1.5rem;
+  --radius-4xl:  2rem;
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-xs:      0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-sm:      0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+  --shadow:         0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-md:      0 4px 16px -2px rgb(0 0 0 / 0.08), 0 2px 6px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg:      0 10px 24px -4px rgb(0 0 0 / 0.09), 0 4px 8px -4px rgb(0 0 0 / 0.06);
+  --shadow-xl:      0 20px 40px -8px rgb(0 0 0 / 0.10), 0 8px 16px -8px rgb(0 0 0 / 0.06);
+  --shadow-2xl:     0 32px 64px -12px rgb(0 0 0 / 0.14);
+  --shadow-card:    0 2px 8px -2px rgb(0 0 0 / 0.06), 0 1px 3px -1px rgb(0 0 0 / 0.04);
+  --shadow-gold:    0 4px 20px -4px rgb(200 169 81 / 0.35);
+  --shadow-gold-sm: 0 2px 8px -2px rgb(200 169 81 / 0.25);
+  --shadow-inner:   inset 0 2px 4px 0 rgb(0 0 0 / 0.04);
+
+  /* ── Breakpoints ── */
+  --breakpoint-xs:  480px;
+  --breakpoint-sm:  640px;
+  --breakpoint-md:  768px;
+  --breakpoint-lg:  1024px;
+  --breakpoint-xl:  1280px;
+  --breakpoint-2xl: 1440px;
+  --breakpoint-3xl: 1920px;
+
+  /* ── Z-index ── */
+  --z-below:    -1;
+  --z-base:      0;
+  --z-raised:    1;
+  --z-dropdown:  100;
+  --z-sticky:    200;
+  --z-overlay:   300;
+  --z-modal:     400;
+  --z-toast:     500;
+  --z-tooltip:   600;
+
+  /* ── Animations ── */
+  --animate-fade-in:        fade-in 0.3s ease-out;
+  --animate-fade-up:        fade-up 0.4s ease-out;
+  --animate-fade-down:      fade-down 0.4s ease-out;
+  --animate-slide-in-right: slide-in-right 0.3s ease-out;
+  --animate-slide-in-left:  slide-in-left 0.3s ease-out;
+  --animate-scale-in:       scale-in 0.2s ease-out;
+  --animate-shimmer:        shimmer 2s infinite linear;
+  --animate-pulse-gold:     pulse-gold 2s infinite;
+  --animate-spin-slow:      spin-slow 3s linear infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-down {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-in-right {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+  }
+  @keyframes slide-in-left {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to   { background-position:  200% 0; }
+  }
+  @keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 0 0   rgb(200 169 81 / 0.4); }
+    50%       { box-shadow: 0 0 0 8px rgb(200 169 81 / 0);   }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   :root — Non-theme CSS vars (layout / transition helpers)
+───────────────────────────────────────────────────────────────────────────── */
+:root {
+  --header-height:     64px;
+  --sidebar-width:     260px;
+  --site-max-width:    1440px;
+  --content-max-width: 1280px;
+
+  --transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base:   200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:   300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slower: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Base Layer
+───────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-primary);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  h1 { font-size: clamp(2rem,    4vw,   3.5rem);  }
+  h2 { font-size: clamp(1.5rem,  3vw,   2.25rem); }
+  h3 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); }
+  h4 { font-size: clamp(1.125rem,2vw,   1.375rem);}
+  h5 { font-size: 1.125rem; }
+  h6 { font-size: 1rem;     }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-accent-gold);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  img, video  { max-width: 100%; display: block; }
+  button      { cursor: pointer; }
+  ul, ol      { list-style: none; }
+  hr          { border: none; border-top: 1px solid var(--color-border-subtle); }
+  table       { border-collapse: collapse; width: 100%; }
+  code, pre   { font-family: var(--font-mono); }
+
+  input, textarea, select, button {
+    font-family: var(--font-body);
+    font-size: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-gold);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-gold-muted);
+    color: var(--color-text-primary);
+  }
+
+  ::-webkit-scrollbar       { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track {
+    background: #e5e5e5;
+    border-radius: var(--radius-full);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #a0a0a0;
+    border-radius: var(--radius-full);
+    border: 2px solid #e5e5e5;
+  }
+  ::-webkit-scrollbar-thumb:hover  { background: #707070; }
+  ::-webkit-scrollbar-thumb:active { background: #555555; }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #a0a0a0 #e5e5e5;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Component Layer
+───────────────────────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Site container ── */
+  .container-site {
+    width: 100%;
+    max-width: var(--site-max-width);
+    margin-inline: auto;
+    padding-inline: 1rem;
+
+    @media (width >= 640px)  { padding-inline: 1.5rem; }
+    @media (width >= 1024px) { padding-inline: 2rem;   }
+    @media (width >= 1440px) { padding-inline: 3rem;   }
+  }
+
+  /* ── Section vertical rhythm ── */
+  .section-padding {
+    padding-block: 4rem;
+    @media (width >= 768px)  { padding-block: 5rem; }
+    @media (width >= 1024px) { padding-block: 6rem; }
+  }
+
+  /* ── Card ── */
+  .card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow var(--transition-base), border-color var(--transition-base);
+
+    &:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-border-medium);
+    }
+  }
+
+  /* ── Section eyebrow label ── */
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent-gold);
+  }
+
+  /* ── Gold decorative line ── */
+  .gold-line {
+    display: inline-block;
+    width: 2.5rem;
+    height: 2px;
+    background-color: var(--color-accent-gold);
+    border-radius: var(--radius-full);
+  }
+
+  /* ── Skeleton shimmer ── */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-bg-subtle) 25%,
+      var(--color-bg-muted)  50%,
+      var(--color-bg-subtle) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+    border-radius: var(--radius-md);
+  }
+
+  /* ── Gold badge ── */
+  .badge-gold {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background-color: var(--color-accent-gold-muted);
+    color: var(--color-accent-gold-dark);
+    border: 1px solid var(--color-accent-gold-light);
+    border-radius: var(--radius-full);
+  }
+
+  /* ── Input ── */
+  .input-base {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-primary);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+    &::placeholder { color: var(--color-text-muted); }
+    &:focus {
+      border-color: var(--color-accent-gold);
+      box-shadow: 0 0 0 3px rgb(200 169 81 / 0.12);
+    }
+  }
+
+  /* ── Button base ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    text-decoration: none;
+    user-select: none;
+    transition:
+      background-color var(--transition-fast),
+      border-color     var(--transition-fast),
+      color            var(--transition-fast),
+      box-shadow       var(--transition-fast),
+      transform        var(--transition-fast);
+
+    &:active   { transform: scale(0.98); }
+    &:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+  }
+
+  .btn-xs { padding: 0.375rem 0.75rem;  font-size: 0.75rem;   }
+  .btn-sm { padding: 0.5rem 1rem;       font-size: 0.8125rem; }
+  .btn-md { padding: 0.625rem 1.25rem;  font-size: 0.875rem;  }
+  .btn-lg { padding: 0.75rem 1.5rem;    font-size: 1rem;      }
+  .btn-xl { padding: 0.875rem 2rem;     font-size: 1.0625rem; }
+
+  .btn-primary {
+    background-color: var(--color-text-primary);
+    color: var(--color-text-inverse);
+    border-color: var(--color-text-primary);
+    &:hover { background-color: #2a2a2a; border-color: #2a2a2a; }
+  }
+
+  .btn-gold {
+    background-color: var(--color-accent-gold);
+    color: var(--color-text-inverse);
+    border-color: var(--color-accent-gold);
+    box-shadow: var(--shadow-gold-sm);
+    &:hover { background-color: var(--color-accent-gold-dark); border-color: var(--color-accent-gold-dark); }
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-text-primary);
+    border-color: var(--color-border-medium);
+    &:hover { background-color: var(--color-bg-subtle); border-color: var(--color-text-primary); }
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    border-color: transparent;
+    &:hover { background-color: var(--color-bg-subtle); color: var(--color-text-primary); }
+  }
+
+  /* ── Text divider ── */
+  .divider-text {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+
+    &::before, &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background-color: var(--color-border-subtle);
+    }
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Utility Layer
+───────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .font-heading { font-family: var(--font-heading); }
+  .font-body    { font-family: var(--font-body);    }
+  .font-mono    { font-family: var(--font-mono);    }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty  { text-wrap: pretty;  }
+
+  .no-tap-highlight { -webkit-tap-highlight-color: transparent; }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .aspect-product { aspect-ratio: 3 / 4;  }
+  .aspect-banner  { aspect-ratio: 16 / 5; }
+  .aspect-vendor  { aspect-ratio: 5 / 2;  }
+
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #c8a951, #e8d5a3, #a8892f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .underline-gold {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--color-accent-gold);
+      transition: width var(--transition-base);
+    }
+
+    &:hover::after { width: 100%; }
+  }
+
+  .img-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgb(0 0 0 / 0.4) 100%);
+    border-radius: inherit;
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Admin Portal — Utility Classes
+   Only classes actively used in admin JSX; layout/nav use Tailwind utilities
+   directly with @theme tokens (bg-bg-subtle, font-heading, etc.)
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Page title — overrides global h1/h2/h3 clamp() size rules ── */
+.admin-page-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem !important;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* ── Stat value — Playfair Display for dashboard numbers ── */
+.admin-stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.1;
+  margin-top: 0.5rem;
+  letter-spacing: -0.02em;
+}
